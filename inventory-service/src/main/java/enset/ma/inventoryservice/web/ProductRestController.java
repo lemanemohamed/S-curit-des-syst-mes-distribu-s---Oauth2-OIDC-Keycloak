@@ -2,6 +2,7 @@ package enset.ma.inventoryservice.web;
 
 import enset.ma.inventoryservice.entities.Product;
 import enset.ma.inventoryservice.repositories.ProductRepos;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,10 +19,13 @@ public class ProductRestController {
         this.productRepos = productRepos;
     }
     @GetMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public List<Product> getallproduct(){
        return productRepos.findAll();
     };
+
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('USER')")
     public Product getproductbyId(@PathVariable String id){
         return productRepos.findById(id).get();
     };

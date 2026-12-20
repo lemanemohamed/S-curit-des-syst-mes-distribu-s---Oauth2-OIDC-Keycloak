@@ -5,11 +5,26 @@ import { App } from './app';
 import { Products } from './ui/products/products';
 import { Customers } from './ui/customers/customers';
 import {HttpClientModule} from '@angular/common/http';
+function initializeKeycloak(keycloak: KeycloakService) {
+  return () =>
+    keycloak.init({
+      config: {
+        url: 'http://localhost:8080',
+        realm: 'bdcc-realm',
+        clientId: 'ecom-client-ang'
+      },
+      initOptions: {
+        onLoad: 'check-sso',
+        silentCheckSsoRedirectUri:
+          window.location.origin + '/assets/silent-check-sso.html'
+      }
+    });
+}
 
 @NgModule({
   declarations: [App, Products, Customers],
-  imports: [BrowserModule, AppRoutingModule, HttpClientModule],
-  providers: [provideBrowserGlobalErrorListeners()],
+  imports: [BrowserModule, AppRoutingModule, HttpClientModule,KeycloakAngularModule],
+  providers: [provideBrowserGlobalErrorListeners(),{provide : APP_INITIALIZER, useFactory : initializeKeycloak, multi :true, deps : [KeycloakService]}],
   bootstrap: [App],
 })
 export class AppModule {}
