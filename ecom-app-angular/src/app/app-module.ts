@@ -4,9 +4,10 @@ import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { Products } from './ui/products/products';
 import { Customers } from './ui/customers/customers';
+import {HttpClientModule} from '@angular/common/http';
 
 @NgModule({
-  declarations: [App, Products, Customers],
+  declarations: [App, Products, Customers, HttpClientModule],
   imports: [BrowserModule, AppRoutingModule],
   providers: [provideBrowserGlobalErrorListeners()],
   bootstrap: [App],
