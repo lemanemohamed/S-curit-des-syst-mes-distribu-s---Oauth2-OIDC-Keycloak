@@ -7,8 +7,8 @@ import { Customers } from './ui/customers/customers';
 import {HttpClientModule} from '@angular/common/http';
 
 @NgModule({
-  declarations: [App, Products, Customers, HttpClientModule],
-  imports: [BrowserModule, AppRoutingModule],
+  declarations: [App, Products, Customers],
+  imports: [BrowserModule, AppRoutingModule, HttpClientModule],
   providers: [provideBrowserGlobalErrorListeners()],
   bootstrap: [App],
 })
