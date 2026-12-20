@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+
 @Component({
   selector: 'app-products',
   standalone: false,
@@ -7,18 +8,20 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './products.html',
 })
 export class Products implements OnInit {
-  public products: any;
-  constructor(private http : HttpClient) {
-  }
+
+  public products: any[] = [];
+
+  constructor(private http: HttpClient) {}
+
   ngOnInit() {
-    this.http.get("http://localhost:8081/api/products").subscribe({
-      next : data=>{
-        this.products=data;
+    this.http.get<any[]>('http://localhost:8081/api/products').subscribe({
+      next: (data) => {
+        console.log('Produits reçus :', data);
+        this.products = data;
       },
-      error : err=>{
-        console.log("error")
+      error: (err) => {
+        console.error('Erreur HTTP :', err);
       }
     });
   }
-
 }

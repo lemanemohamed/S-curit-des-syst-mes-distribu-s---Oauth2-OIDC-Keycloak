@@ -5,7 +5,7 @@ import {Customers} from './ui/customers/customers';
 
 const routes: Routes = [
   {path : "products", component: Products },
-  {path : "customer", component: Customers}
+  {path : "customers", component: Customers}
 ];
 
 @NgModule({
